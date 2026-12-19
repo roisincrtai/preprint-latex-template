@@ -1,0 +1,25 @@
+\section{Introduction}
+Self-attention alone is equivariant to permutations of its inputs. To give the model access to token order, the original Transformer adds positional information to the input embeddings~\citep{vaswani2017attention}. In \textsc{ZetaGPT}, a causal state-space layer supplies that information through its recurrent state.
+
+\section{Model}
+Following the selective state-space formulation of \citet{gu2023mamba}, let $x_t$ be the input at position $t$ and $h_t$ the hidden state. The layer updates its state and computes its output as
+\begin{align}
+  h_t &= A(x_t)h_{t-1} + B(x_t)x_t,\\
+  y_t &= C(x_t)h_t + D(x_t)x_t.
+\end{align}
+Because $h_t$ depends on the prefix $x_1,\ldots,x_t$, two occurrences of the same token can produce different outputs. Figure~\ref{fig:model} shows how the attention layer uses these outputs.
+
+\subsection{Model sizes}
+Table~\ref{tab:sizes} lists the four configurations. The two smallest models share an embedding width of 512. Doubling the number of blocks from 8 to 16 increases the parameter count by 35.7 million while keeping the embedding size fixed.
+\input{tables/sizes}
+
+% Use figure* for a plot that must span both columns.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{plots/zetagpt_model.pdf}
+  \caption{The state-space module (left), a complete block (center), and the stack of blocks that forms the language model (right).}
+  \label{fig:model}
+\end{figure}
+
+\subsection{Block structure}
+The state-space module, gated multi-head attention, and feed-forward network each form a residual sublayer. All four configurations use 64 channels per attention head. For example, the medium model splits its 768 channels across 12 heads. The large model keeps the same head dimension and adds four more heads.

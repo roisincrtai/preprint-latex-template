@@ -1,0 +1,25 @@
+# Only publish the reusable template. Other manuscripts and outputs stay local.
+/*
+!/.gitignore
+!/latex/
+/latex/*
+!/latex/preprint-template/
+
+# Editor files and LaTeX build products
+.DS_Store
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+/latex/preprint-template/main.pdf
+/latex/preprint-template/build/
+/latex/preprint-template/outputs/

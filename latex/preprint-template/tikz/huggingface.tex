@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \definecolor{hfYellow}{HTML}{FFD21E}
+  \definecolor{hfOutline}{HTML}{FFAD1F}
+  \definecolor{hfInk}{HTML}{352C25}
+  \definecolor{hfCheek}{HTML}{FFB351}
+
+  \filldraw[fill=hfYellow,draw=hfOutline,line width=1.5pt]
+    (0,0.22) circle[radius=1.43];
+
+  \foreach \side in {-1,1}{
+    \fill[hfInk] (\side*0.52,0.49)
+      ellipse[x radius=0.12,y radius=0.18];
+    \fill[hfCheek] (\side*0.93,0.08)
+      ellipse[x radius=0.22,y radius=0.11];
+  }
+  \fill[hfInk] (-0.52,-0.05) -- (0.52,-0.05)
+    arc[start angle=0,end angle=-180,radius=0.52] -- cycle;
+
+  \foreach \side in {-1,1}{
+    \begin{scope}[xscale=\side]
+      \begin{scope}[shift={(1.05,-0.99)},rotate=-37]
+        \foreach \stroke/\width in {hfOutline/7.6pt,hfYellow/5.6pt}{
+          \draw[draw=\stroke,line width=\width]
+            (-0.31,0.06) -- (-0.39,0.61)
+            (-0.12,0.17) -- (-0.14,0.83)
+            ( 0.10,0.17) -- ( 0.13,0.83)
+            ( 0.29,0.06) -- ( 0.36,0.64)
+            (-0.27,-0.08) -- (-0.62,0.19);
+        }
+        \filldraw[fill=hfYellow,draw=hfOutline,line width=1pt]
+          (0,-0.11) ellipse[x radius=0.39,y radius=0.40];
+        \fill[hfYellow] (-0.31,0.03) rectangle (0.30,0.22);
+        \draw[draw=hfOutline,line width=0.7pt]
+          (-0.20,-0.18) arc[start angle=210,end angle=265,radius=0.24];
+      \end{scope}
+    \end{scope}
+  }
+\end{tikzpicture}

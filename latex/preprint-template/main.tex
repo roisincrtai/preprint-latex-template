@@ -1,0 +1,26 @@
+% Change onecolumn to twocolumn for a two-column body.
+\documentclass[10pt,letterpaper,onecolumn]{article}
+\input{preamble}
+
+% Worked example. Edit the front matter here and the body in text.tex.
+\title{\textsc{ZetaGPT}: A Positional-Encoding-Free Long-Context Compact Language Model via State--Space--Attention}
+\author{R\'ois\'in Luo}
+\newcommand{\AuthorNames}{R\'ois\'in Luo} % PDF metadata, without markers
+\newcommand{\Affiliations}{University of Galway, Ireland\\
+  \href{mailto:roisincrtai@gmail.com}{roisincrtai@gmail.com}}
+\newcommand{\RunningTitle}{ZetaGPT}
+\newcommand{\RunningAuthors}{R\'ois\'in Luo}
+\newcommand{\GitHubURL}{https://github.com/roisincrtai/zetagpt}
+% Replace this example destination with your checkpoint.
+\newcommand{\CheckpointURL}{https://huggingface.co/models}
+
+\begin{document}
+% The abstract environment also typesets the title, authors and resource links.
+\begin{abstract}
+We present \textsc{ZetaGPT}, a compact language model that uses a causal state-space layer to encode token order before self-attention. Each layer updates a recurrent state as it reads the sequence. Attention then operates on representations that already contain information about the preceding tokens. This design lets us study language modeling without explicit positional encodings across four model sizes, from 61.5 million to 479.9 million parameters.
+\end{abstract}
+
+\input{text}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
