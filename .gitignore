@@ -1,9 +1,18 @@
-# Only publish the reusable template. Other manuscripts and outputs stay local.
+# Publish the template, its README and only the named example files.
 /*
 !/.gitignore
+!/README.md
 !/latex/
 /latex/*
 !/latex/preprint-template/
+!/output/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/preprint-template.pdf
+!/output/pdf/preprint-template-double-column.pdf
+!/output/preprint-template.png
+!/output/preprint-template-double-column.png
 
 # Editor files and LaTeX build products
 .DS_Store
